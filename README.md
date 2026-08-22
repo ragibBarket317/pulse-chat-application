@@ -110,7 +110,7 @@ feel like one product, not a chat app bolted onto a generic template.
 
 ## Bonus features
 
-1. **Offline message queue (`lib/store/outbox-store.ts` + `use-outbox-sync.ts`)**
+1. **Offline message queue (`store/outbox-store.ts` + `use-outbox-sync.ts`)**
    Sending a message never just fails silently. It's shown immediately with a
    "sending" indicator; if you're offline or the request fails, it's parked in
    a persisted queue with a "failed" badge and a manual retry, and it's
@@ -122,7 +122,7 @@ feel like one product, not a chat app bolted onto a generic template.
    match-to-match, and scrolls to + highlights the matching bubble. No extra
    endpoint, genuinely useful for finding something someone said earlier.
 
-3. **Live typing indicator (`lib/hooks/use-typing-indicator.ts` + `components/chat/typing-indicator.tsx`)**
+3. **Live typing indicator (`hooks/use-typing-indicator.ts` + `components/chat/typing-indicator.tsx`)**
    While someone is composing a message in a conversation you both have open,
    a small blinking "X is typing…" indicator appears above the composer.
    Keystrokes emit a throttled `typing:start` over the socket and
