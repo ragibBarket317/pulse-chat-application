@@ -14,7 +14,7 @@ export function useLogin() {
     mutationFn: (values: LoginFormValues) => authApi.login(values),
     onSuccess: (data) => {
       setSession(data.token, data.user)
-      router.replace('/')
+      router.replace('/app')
     },
   })
 }

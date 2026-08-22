@@ -1,25 +1,26 @@
-'use client'
+"use client";
 
-import { Component, type ReactNode } from 'react'
-import { AlertTriangle } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Component, type ReactNode } from "react";
+import { AlertTriangle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface Props {
-  children: ReactNode
+  children: ReactNode;
 }
 interface State {
-  hasError: boolean
+  hasError: boolean;
 }
 
 export class ErrorBoundary extends Component<Props, State> {
-  state: State = { hasError: false }
+  state: State = { hasError: false };
 
   static getDerivedStateFromError() {
-    return { hasError: true }
+    return { hasError: true };
   }
 
   componentDidCatch(error: unknown) {
-    console.error('Unhandled UI error:', error)
+    // In production this is where you'd forward to an error-tracking service.
+    console.error("Unhandled UI error:", error);
   }
 
   render() {
@@ -39,8 +40,8 @@ export class ErrorBoundary extends Component<Props, State> {
           </div>
           <Button onClick={() => window.location.reload()}>Reload</Button>
         </div>
-      )
+      );
     }
-    return this.props.children
+    return this.props.children;
   }
 }

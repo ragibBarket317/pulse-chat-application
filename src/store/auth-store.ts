@@ -13,6 +13,11 @@ interface AuthState {
   setHydrated: () => void
 }
 
+/**
+ * Auth is deliberately kept in Zustand (client UI state), not React Query
+ * (server-cache state). The token/current-user pair drives routing and
+ * every request header — it isn't "fetched data" so much as session state.
+ */
 export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({

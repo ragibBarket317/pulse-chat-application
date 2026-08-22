@@ -27,7 +27,7 @@ export default function LoginPage() {
   })
 
   useEffect(() => {
-    if (isHydrated && token) router.replace('/')
+    if (isHydrated && token) router.replace('/app')
   }, [isHydrated, token, router])
 
   const onSubmit = handleSubmit((values) => login.mutate(values))

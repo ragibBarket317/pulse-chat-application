@@ -22,17 +22,27 @@ cp .env.example .env.local   # adjust if your API is deployed elsewhere
 npm run dev
 ```
 
-Open http://localhost:3000. You'll be redirected to `/login`.
+Open http://localhost:3000 — that's the public landing page (Part 2). Click
+"Try Pulse now" to go to `/login`, which lands you in the chat app at `/app`
+once you're signed in.
+
+| Route | Purpose |
+|---|---|
+| `/` | Public landing page — no auth required |
+| `/login` | Phone + name login/register |
+| `/app` | Chat app (conversation list + empty state) — redirects to `/login` if signed out |
+| `/app/c/[id]` | An open conversation |
 
 ## Project structure
 
 ```
 src/
   app/                    # Routes only — screens compose components + hooks
+    page.tsx              # Public landing page (Part 2)
     login/page.tsx
-    (chat)/layout.tsx     # Auth guard, sidebar, socket + offline-sync wiring
-    (chat)/page.tsx       # Empty "select a conversation" state
-    (chat)/c/[id]/page.tsx
+    app/layout.tsx        # Auth guard, sidebar, socket + offline-sync wiring
+    app/page.tsx          # Empty "select a conversation" state
+    app/c/[id]/page.tsx
   components/
     ui/                   # Dumb, reusable primitives (Button, Input, Dialog, ...)
     chat/                 # Feature components (ConversationList, ChatPanel, ...)
@@ -64,6 +74,28 @@ shape, regardless of which inconsistency the backend has for a given
 endpoint. When the actual response for an endpoint turned out to differ from
 what the spec implied, only `mappers.ts` and the relevant `*.api.ts` file
 needed a change — no UI code did.
+
+## Landing page (Part 2)
+
+Lives at `/` (`src/app/page.tsx` + `src/components/marketing/`), fully public
+— no data fetching, no auth. Same design language as the app itself (the
+"dispatch desk" palette — ink-navy, paper, signal-amber) so the two halves
+feel like one product, not a chat app bolted onto a generic template.
+
+- **Hero** — headline, CTA into `/login`, a faint dial/radio motif instead of
+  a stock gradient blob.
+- **Live demo (bonus)** — a self-playing, looping recreation of the actual
+  chat panel (typing dots → message arrives → reply typed → message arrives),
+  built with the same Tailwind classes as the real `MessageBubble`/typing
+  indicator. Pure CSS transitions, no video/GIF, no extra dependency, and it
+  respects `prefers-reduced-motion` via the same global rule as the rest of
+  the app. This was the deliberate "one step ahead" addition — showing the
+  product actually working beats a static screenshot or a generic
+  testimonial/FAQ section.
+- **Feature grid** — the six things this build actually does (real-time,
+  groups, offline queue, in-chat search, considerate auto-scroll, real
+  error/empty/loading states) rather than marketing fluff.
+- **Closing CTA + footer.**
 
 ## Core features (Part 1)
 

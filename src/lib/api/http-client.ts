@@ -25,6 +25,8 @@ httpClient.interceptors.request.use((config) => {
   return config
 })
 
+// Normalize every failure into a single ApiError shape so UI code never has
+// to branch on axios internals, and force a clean logout on 401s.
 httpClient.interceptors.response.use(
   (response) => response,
   (error: AxiosError<{ message?: string }>) => {

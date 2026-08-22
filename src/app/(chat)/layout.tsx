@@ -2,8 +2,13 @@
 
 import { useEffect, type ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
+import { ConversationList } from '@/components/chat/conversation-list'
 import { OfflineBanner } from '@/components/chat/offline-banner'
 import { useAuthStore } from '@/store/auth-store'
+import { useCurrentUser } from '@/hooks/use-current-user'
+import { useSocket } from '@/socket/use-socket'
+import { useOutboxSync } from '@/hooks/use-outbox-sync'
+import { SocketStatusContext } from '@/socket/socket-status-context'
 
 export default function ChatLayout({ children }: { children: ReactNode }) {
   const router = useRouter()
@@ -14,14 +19,23 @@ export default function ChatLayout({ children }: { children: ReactNode }) {
     if (isHydrated && !token) router.replace('/login')
   }, [isHydrated, token, router])
 
+  const { status: socketStatus } = useSocket()
+  useOutboxSync()
+  useCurrentUser()
+
   if (!isHydrated || !token) {
     return <div className="h-screen bg-ink-950" />
   }
 
   return (
-    <div className="flex h-screen flex-col bg-ink-950">
-      <OfflineBanner />
-      <div className="flex min-h-0 flex-1">{children}</div>
-    </div>
+    <SocketStatusContext.Provider value={socketStatus}>
+      <div className="flex h-screen flex-col bg-ink-950">
+        <OfflineBanner />
+        <div className="flex min-h-0 flex-1">
+          <ConversationList />
+          {children}
+        </div>
+      </div>
+    </SocketStatusContext.Provider>
   )
 }

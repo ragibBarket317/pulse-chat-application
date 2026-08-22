@@ -1,5 +1,12 @@
 import type { Conversation, Message, User } from '@/types'
 
+/**
+ * Raw shapes as returned by the live API (Mongo-style `_id`, a single
+ * `participant` on direct threads vs. a `participants` array on groups).
+ * Nothing outside this file and the `*.api.ts` modules should ever see
+ * these — everything else in the app works with the normalized domain
+ * types in `lib/types`.
+ */
 export interface RawUser {
   _id: string
   name: string
